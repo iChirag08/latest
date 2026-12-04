@@ -1,25 +1,7 @@
-"use client";
-import { motion, AnimatePresence } from 'framer-motion';
-import { usePathname } from 'next/navigation';
+'use client';
 
-/**
- * Simple wrapper that animates route transitions.
- * Wraps children in a <motion.div> with a fade/slide effect.
- */
-export default function RouteTransition({ children }) {
-  const pathname = usePathname();
-  return (
-    <AnimatePresence mode="wait">
-      <motion.div
-        key={pathname}
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0, y: -10 }}
-        transition={{ duration: 0.3 }}
-        className="h-full"
-      >
-        {children}
-      </motion.div>
-    </AnimatePresence>
-  );
+export default function RouteTransition({
+  children,
+}) {
+  return <main className="flex-1">{children}</main>;
 }
